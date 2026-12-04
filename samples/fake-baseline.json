@@ -1,0 +1,1256 @@
+{
+  "provider": "Fake",
+  "model": "invoiceflow-fake-v1",
+  "documentCount": 31,
+  "attemptedCount": 30,
+  "successfulExtractions": 30,
+  "fieldScores": {
+    "supplierName": {
+      "present": {
+        "correct": 10,
+        "total": 30,
+        "rate": 0.33
+      },
+      "missing": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "supplierTaxId": {
+      "present": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "missing": {
+        "correct": 30,
+        "total": 30,
+        "rate": 1
+      }
+    },
+    "invoiceNumber": {
+      "present": {
+        "correct": 0,
+        "total": 29,
+        "rate": 0
+      },
+      "missing": {
+        "correct": 0,
+        "total": 1,
+        "rate": 0
+      }
+    },
+    "invoiceDate": {
+      "present": {
+        "correct": 1,
+        "total": 29,
+        "rate": 0.03
+      },
+      "missing": {
+        "correct": 0,
+        "total": 1,
+        "rate": 0
+      }
+    },
+    "dueDate": {
+      "present": {
+        "correct": 0,
+        "total": 29,
+        "rate": 0
+      },
+      "missing": {
+        "correct": 1,
+        "total": 1,
+        "rate": 1
+      }
+    },
+    "currency": {
+      "present": {
+        "correct": 11,
+        "total": 30,
+        "rate": 0.37
+      },
+      "missing": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "netAmount": {
+      "present": {
+        "correct": 1,
+        "total": 30,
+        "rate": 0.03
+      },
+      "missing": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "taxAmount": {
+      "present": {
+        "correct": 1,
+        "total": 29,
+        "rate": 0.03
+      },
+      "missing": {
+        "correct": 0,
+        "total": 1,
+        "rate": 0
+      }
+    },
+    "grossAmount": {
+      "present": {
+        "correct": 1,
+        "total": 29,
+        "rate": 0.03
+      },
+      "missing": {
+        "correct": 0,
+        "total": 1,
+        "rate": 0
+      }
+    }
+  },
+  "fieldsRequiringReview": {
+    "count": 214,
+    "total": 270
+  },
+  "byteDuplicateDetected": true,
+  "extractionPairResults": {
+    "pairCount": 435,
+    "missedTrueDuplicates": 0,
+    "alertsOnDistinctInvoices": 434,
+    "expectedPairKinds": [
+      {
+        "left": "invoice-05.png",
+        "right": "invoice-29.png",
+        "kind": "SupplierAndNumber",
+        "sameInvoice": true,
+        "observedKind": "Likely"
+      },
+      {
+        "left": "invoice-07.pdf",
+        "right": "invoice-30.jpg",
+        "kind": "Likely",
+        "sameInvoice": false,
+        "observedKind": "Likely"
+      }
+    ]
+  },
+  "groundTruthPairResults": {
+    "pairCount": 2,
+    "missedTrueDuplicates": 0,
+    "alertsOnDistinctInvoices": 1,
+    "expectedPairKinds": [
+      {
+        "left": "invoice-05.png",
+        "right": "invoice-29.png",
+        "kind": "SupplierAndNumber",
+        "sameInvoice": true,
+        "observedKind": "SupplierAndNumber"
+      },
+      {
+        "left": "invoice-07.pdf",
+        "right": "invoice-30.jpg",
+        "kind": "Likely",
+        "sameInvoice": false,
+        "observedKind": "Likely"
+      }
+    ]
+  },
+  "extractionWallMs": {
+    "median": 2103,
+    "p95": 2144
+  },
+  "externalAiCostUsd": 0,
+  "humanReviewAndManualEntry": null,
+  "results": [
+    {
+      "file": "invoice-01.pdf",
+      "tags": [],
+      "status": "NeedsReview",
+      "wallMs": 1217,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": true,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": true,
+        "dueDate": true,
+        "currency": true,
+        "netAmount": true,
+        "taxAmount": true,
+        "grossAmount": true
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-9D61077B0B37",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-02.png",
+      "tags": [],
+      "status": "NeedsReview",
+      "wallMs": 2144,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-3A3E4247D398",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-03.jpg",
+      "tags": [
+        "degraded"
+      ],
+      "status": "NeedsReview",
+      "wallMs": 2114,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-0B3C7822284A",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-04.pdf",
+      "tags": [],
+      "status": "NeedsReview",
+      "wallMs": 2107,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": true,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": true,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-09DC6E0D0993",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-05.png",
+      "tags": [],
+      "status": "NeedsReview",
+      "wallMs": 1622,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-9A9C53ECC13A",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-06.jpg",
+      "tags": [
+        "degraded"
+      ],
+      "status": "NeedsReview",
+      "wallMs": 2082,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-C23D97894B85",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-07.pdf",
+      "tags": [],
+      "status": "NeedsReview",
+      "wallMs": 2145,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": true,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": true,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-6B6F162D6398",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-08.png",
+      "tags": [
+        "arithmetic"
+      ],
+      "status": "NeedsReview",
+      "wallMs": 2120,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-3B54AEB51224",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-09.jpg",
+      "tags": [
+        "degraded"
+      ],
+      "status": "NeedsReview",
+      "wallMs": 2122,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-D42CECEBAA71",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-10.pdf",
+      "tags": [],
+      "status": "NeedsReview",
+      "wallMs": 2102,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": true,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": true,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-A0D0EC9A9E09",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-11.png",
+      "tags": [
+        "missing"
+      ],
+      "status": "NeedsReview",
+      "wallMs": 2109,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-3384DEF8E9B1",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-12.jpg",
+      "tags": [
+        "degraded"
+      ],
+      "status": "NeedsReview",
+      "wallMs": 1582,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-CB6EE22F512D",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-13.pdf",
+      "tags": [],
+      "status": "NeedsReview",
+      "wallMs": 2113,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": true,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": true,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-7A0DDC41B760",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-14.png",
+      "tags": [
+        "missing"
+      ],
+      "status": "NeedsReview",
+      "wallMs": 2102,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-8A2D86333234",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-15.jpg",
+      "tags": [
+        "degraded"
+      ],
+      "status": "NeedsReview",
+      "wallMs": 2097,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-92661E7CFE5F",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-16.pdf",
+      "tags": [],
+      "status": "NeedsReview",
+      "wallMs": 2107,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": true,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": true,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-B0325FF622BD",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-17.png",
+      "tags": [
+        "arithmetic"
+      ],
+      "status": "NeedsReview",
+      "wallMs": 2097,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-F64D0B37F675",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-18.jpg",
+      "tags": [
+        "degraded"
+      ],
+      "status": "NeedsReview",
+      "wallMs": 2103,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-6FD8209A086B",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-19.pdf",
+      "tags": [],
+      "status": "NeedsReview",
+      "wallMs": 1592,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": true,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": true,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-E04BAEF833EC",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-20.png",
+      "tags": [],
+      "status": "NeedsReview",
+      "wallMs": 2122,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-AF71601C5A08",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-21.jpg",
+      "tags": [
+        "degraded"
+      ],
+      "status": "NeedsReview",
+      "wallMs": 2100,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-0A48661CDCFB",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-22.pdf",
+      "tags": [],
+      "status": "NeedsReview",
+      "wallMs": 2091,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": true,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": true,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-C7F6A8C6D3DD",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-23.png",
+      "tags": [
+        "missing"
+      ],
+      "status": "NeedsReview",
+      "wallMs": 2126,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-176FF7E62E46",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-24.jpg",
+      "tags": [
+        "degraded"
+      ],
+      "status": "NeedsReview",
+      "wallMs": 1604,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-698770141346",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-25.pdf",
+      "tags": [],
+      "status": "NeedsReview",
+      "wallMs": 2104,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": true,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": true,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-2D43847A192F",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-26.png",
+      "tags": [
+        "arithmetic"
+      ],
+      "status": "NeedsReview",
+      "wallMs": 2104,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-15DCA37F85E5",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-27.jpg",
+      "tags": [
+        "missing"
+      ],
+      "status": "NeedsReview",
+      "wallMs": 2105,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-0F13C54A95C1",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-28.pdf",
+      "tags": [],
+      "status": "NeedsReview",
+      "wallMs": 2103,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": true,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": true,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-276C45EA74B7",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-29.png",
+      "tags": [
+        "business_duplicate"
+      ],
+      "status": "NeedsReview",
+      "wallMs": 2129,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": false,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-214E6A463C22",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    },
+    {
+      "file": "invoice-30.jpg",
+      "tags": [
+        "likely_distinct"
+      ],
+      "status": "NeedsReview",
+      "wallMs": 1602,
+      "attempts": 1,
+      "failureCode": null,
+      "correct": {
+        "supplierName": false,
+        "supplierTaxId": true,
+        "invoiceNumber": false,
+        "invoiceDate": false,
+        "dueDate": false,
+        "currency": true,
+        "netAmount": false,
+        "taxAmount": false,
+        "grossAmount": false
+      },
+      "suggestion": {
+        "lines": [],
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118,
+        "invoiceDate": "2026-11-20",
+        "supplierName": "Example Supplies",
+        "invoiceNumber": "FAKE-0E71EC7B9431",
+        "supplierTaxId": null,
+        "uncertainFields": [
+          "/supplierTaxId",
+          "/dueDate"
+        ]
+      }
+    }
+  ]
+}

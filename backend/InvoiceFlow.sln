@@ -1,0 +1,48 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InvoiceFlow.Domain", "src\InvoiceFlow.Domain\InvoiceFlow.Domain.csproj", "{A931C135-F989-4F41-8140-2C06E278B817}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InvoiceFlow.Application", "src\InvoiceFlow.Application\InvoiceFlow.Application.csproj", "{58B57676-BC39-4F87-9E48-BAF2C5685B46}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InvoiceFlow.Infrastructure", "src\InvoiceFlow.Infrastructure\InvoiceFlow.Infrastructure.csproj", "{86F7E687-F0F0-49EC-B15C-76C83A12091C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InvoiceFlow.Api", "src\InvoiceFlow.Api\InvoiceFlow.Api.csproj", "{DB2E1FD1-D557-4BD2-80F4-0AC2DA82D733}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InvoiceFlow.UnitTests", "tests\InvoiceFlow.UnitTests\InvoiceFlow.UnitTests.csproj", "{B6ABCFED-B181-404C-A624-477D57D0B6EE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InvoiceFlow.IntegrationTests", "tests\InvoiceFlow.IntegrationTests\InvoiceFlow.IntegrationTests.csproj", "{EC258C47-742A-4D01-AA41-798400A407F0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A931C135-F989-4F41-8140-2C06E278B817}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A931C135-F989-4F41-8140-2C06E278B817}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A931C135-F989-4F41-8140-2C06E278B817}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A931C135-F989-4F41-8140-2C06E278B817}.Release|Any CPU.Build.0 = Release|Any CPU
+		{58B57676-BC39-4F87-9E48-BAF2C5685B46}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{58B57676-BC39-4F87-9E48-BAF2C5685B46}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{58B57676-BC39-4F87-9E48-BAF2C5685B46}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{58B57676-BC39-4F87-9E48-BAF2C5685B46}.Release|Any CPU.Build.0 = Release|Any CPU
+		{86F7E687-F0F0-49EC-B15C-76C83A12091C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{86F7E687-F0F0-49EC-B15C-76C83A12091C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{86F7E687-F0F0-49EC-B15C-76C83A12091C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{86F7E687-F0F0-49EC-B15C-76C83A12091C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DB2E1FD1-D557-4BD2-80F4-0AC2DA82D733}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DB2E1FD1-D557-4BD2-80F4-0AC2DA82D733}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DB2E1FD1-D557-4BD2-80F4-0AC2DA82D733}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DB2E1FD1-D557-4BD2-80F4-0AC2DA82D733}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B6ABCFED-B181-404C-A624-477D57D0B6EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B6ABCFED-B181-404C-A624-477D57D0B6EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B6ABCFED-B181-404C-A624-477D57D0B6EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B6ABCFED-B181-404C-A624-477D57D0B6EE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EC258C47-742A-4D01-AA41-798400A407F0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EC258C47-742A-4D01-AA41-798400A407F0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EC258C47-742A-4D01-AA41-798400A407F0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EC258C47-742A-4D01-AA41-798400A407F0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

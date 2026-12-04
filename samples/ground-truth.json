@@ -1,0 +1,520 @@
+{
+  "cases": [
+    {
+      "file": "invoice-01.pdf",
+      "fields": {
+        "supplierName": "Example Supplies",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-01",
+        "invoiceDate": "2026-11-20",
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118
+      },
+      "tags": []
+    },
+    {
+      "file": "invoice-02.png",
+      "fields": {
+        "supplierName": "Synthetic Cedar Office",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-02",
+        "invoiceDate": "2026-11-21",
+        "dueDate": "2026-12-21",
+        "currency": "USD",
+        "netAmount": 83,
+        "taxAmount": 12.45,
+        "grossAmount": 95.45
+      },
+      "tags": []
+    },
+    {
+      "file": "invoice-03.jpg",
+      "fields": {
+        "supplierName": "Fictional Harbor Stationery",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-03",
+        "invoiceDate": "2026-11-22",
+        "dueDate": "2026-12-22",
+        "currency": "EUR",
+        "netAmount": 86,
+        "taxAmount": 12.9,
+        "grossAmount": 98.9
+      },
+      "tags": [
+        "degraded"
+      ]
+    },
+    {
+      "file": "invoice-04.pdf",
+      "fields": {
+        "supplierName": "Example Supplies",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-04",
+        "invoiceDate": "2026-11-23",
+        "dueDate": "2026-12-23",
+        "currency": "ILS",
+        "netAmount": 89,
+        "taxAmount": 13.35,
+        "grossAmount": 102.35
+      },
+      "tags": []
+    },
+    {
+      "file": "invoice-05.png",
+      "fields": {
+        "supplierName": "Synthetic Cedar Office",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-05",
+        "invoiceDate": "2026-11-24",
+        "dueDate": "2026-12-24",
+        "currency": "USD",
+        "netAmount": 92,
+        "taxAmount": 13.8,
+        "grossAmount": 105.8
+      },
+      "tags": []
+    },
+    {
+      "file": "invoice-06.jpg",
+      "fields": {
+        "supplierName": "Fictional Harbor Stationery",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-06",
+        "invoiceDate": "2026-11-25",
+        "dueDate": "2026-12-25",
+        "currency": "EUR",
+        "netAmount": 95,
+        "taxAmount": 14.25,
+        "grossAmount": 109.25
+      },
+      "tags": [
+        "degraded"
+      ]
+    },
+    {
+      "file": "invoice-07.pdf",
+      "fields": {
+        "supplierName": "Example Supplies",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-07",
+        "invoiceDate": "2026-11-26",
+        "dueDate": "2026-12-26",
+        "currency": "ILS",
+        "netAmount": 98,
+        "taxAmount": 14.7,
+        "grossAmount": 112.7
+      },
+      "tags": []
+    },
+    {
+      "file": "invoice-08.png",
+      "fields": {
+        "supplierName": "Synthetic Cedar Office",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-08",
+        "invoiceDate": "2026-11-27",
+        "dueDate": "2026-12-27",
+        "currency": "USD",
+        "netAmount": 101,
+        "taxAmount": 15.15,
+        "grossAmount": 115.15
+      },
+      "tags": [
+        "arithmetic"
+      ]
+    },
+    {
+      "file": "invoice-09.jpg",
+      "fields": {
+        "supplierName": "Fictional Harbor Stationery",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-09",
+        "invoiceDate": "2026-11-28",
+        "dueDate": "2026-12-28",
+        "currency": "EUR",
+        "netAmount": 104,
+        "taxAmount": 15.6,
+        "grossAmount": 119.6
+      },
+      "tags": [
+        "degraded"
+      ]
+    },
+    {
+      "file": "invoice-10.pdf",
+      "fields": {
+        "supplierName": "Example Supplies",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-10",
+        "invoiceDate": "2026-11-29",
+        "dueDate": "2026-12-29",
+        "currency": "ILS",
+        "netAmount": 107,
+        "taxAmount": 16.05,
+        "grossAmount": 123.05
+      },
+      "tags": []
+    },
+    {
+      "file": "invoice-11.png",
+      "fields": {
+        "supplierName": "Synthetic Cedar Office",
+        "supplierTaxId": null,
+        "invoiceNumber": null,
+        "invoiceDate": "2026-11-30",
+        "dueDate": "2026-12-30",
+        "currency": "USD",
+        "netAmount": 110,
+        "taxAmount": 16.5,
+        "grossAmount": 126.5
+      },
+      "tags": [
+        "missing"
+      ]
+    },
+    {
+      "file": "invoice-12.jpg",
+      "fields": {
+        "supplierName": "Fictional Harbor Stationery",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-12",
+        "invoiceDate": "2026-12-01",
+        "dueDate": "2026-12-31",
+        "currency": "EUR",
+        "netAmount": 113,
+        "taxAmount": 16.95,
+        "grossAmount": 129.95
+      },
+      "tags": [
+        "degraded"
+      ]
+    },
+    {
+      "file": "invoice-13.pdf",
+      "fields": {
+        "supplierName": "Example Supplies",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-13",
+        "invoiceDate": "2026-12-02",
+        "dueDate": "2027-01-01",
+        "currency": "ILS",
+        "netAmount": 116,
+        "taxAmount": 17.4,
+        "grossAmount": 133.4
+      },
+      "tags": []
+    },
+    {
+      "file": "invoice-14.png",
+      "fields": {
+        "supplierName": "Synthetic Cedar Office",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-14",
+        "invoiceDate": "2026-12-03",
+        "dueDate": "2027-01-02",
+        "currency": "USD",
+        "netAmount": 119,
+        "taxAmount": null,
+        "grossAmount": 136.85
+      },
+      "tags": [
+        "missing"
+      ]
+    },
+    {
+      "file": "invoice-15.jpg",
+      "fields": {
+        "supplierName": "Fictional Harbor Stationery",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-15",
+        "invoiceDate": "2026-12-04",
+        "dueDate": "2027-01-03",
+        "currency": "EUR",
+        "netAmount": 122,
+        "taxAmount": 18.3,
+        "grossAmount": 140.3
+      },
+      "tags": [
+        "degraded"
+      ]
+    },
+    {
+      "file": "invoice-16.pdf",
+      "fields": {
+        "supplierName": "Example Supplies",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-16",
+        "invoiceDate": "2026-12-05",
+        "dueDate": "2027-01-04",
+        "currency": "ILS",
+        "netAmount": 125,
+        "taxAmount": 18.75,
+        "grossAmount": 143.75
+      },
+      "tags": []
+    },
+    {
+      "file": "invoice-17.png",
+      "fields": {
+        "supplierName": "Synthetic Cedar Office",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-17",
+        "invoiceDate": "2026-12-06",
+        "dueDate": "2027-01-05",
+        "currency": "USD",
+        "netAmount": 128,
+        "taxAmount": 19.2,
+        "grossAmount": 146.2
+      },
+      "tags": [
+        "arithmetic"
+      ]
+    },
+    {
+      "file": "invoice-18.jpg",
+      "fields": {
+        "supplierName": "Fictional Harbor Stationery",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-18",
+        "invoiceDate": "2026-12-07",
+        "dueDate": "2027-01-06",
+        "currency": "EUR",
+        "netAmount": 131,
+        "taxAmount": 19.65,
+        "grossAmount": 150.65
+      },
+      "tags": [
+        "degraded"
+      ]
+    },
+    {
+      "file": "invoice-19.pdf",
+      "fields": {
+        "supplierName": "Example Supplies",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-19",
+        "invoiceDate": "2026-12-08",
+        "dueDate": "2027-01-07",
+        "currency": "ILS",
+        "netAmount": 134,
+        "taxAmount": 20.1,
+        "grossAmount": 154.1
+      },
+      "tags": []
+    },
+    {
+      "file": "invoice-20.png",
+      "fields": {
+        "supplierName": "Synthetic Cedar Office",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-20",
+        "invoiceDate": "2026-12-09",
+        "dueDate": "2027-01-08",
+        "currency": "USD",
+        "netAmount": 137,
+        "taxAmount": 20.55,
+        "grossAmount": 157.55
+      },
+      "tags": []
+    },
+    {
+      "file": "invoice-21.jpg",
+      "fields": {
+        "supplierName": "Fictional Harbor Stationery",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-21",
+        "invoiceDate": "2026-12-10",
+        "dueDate": "2027-01-09",
+        "currency": "EUR",
+        "netAmount": 140,
+        "taxAmount": 21,
+        "grossAmount": 161
+      },
+      "tags": [
+        "degraded"
+      ]
+    },
+    {
+      "file": "invoice-22.pdf",
+      "fields": {
+        "supplierName": "Example Supplies",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-22",
+        "invoiceDate": "2026-12-11",
+        "dueDate": "2027-01-10",
+        "currency": "ILS",
+        "netAmount": 143,
+        "taxAmount": 21.45,
+        "grossAmount": 164.45
+      },
+      "tags": []
+    },
+    {
+      "file": "invoice-23.png",
+      "fields": {
+        "supplierName": "Synthetic Cedar Office",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-23",
+        "invoiceDate": null,
+        "dueDate": "2027-01-11",
+        "currency": "USD",
+        "netAmount": 146,
+        "taxAmount": 21.9,
+        "grossAmount": 167.9
+      },
+      "tags": [
+        "missing"
+      ]
+    },
+    {
+      "file": "invoice-24.jpg",
+      "fields": {
+        "supplierName": "Fictional Harbor Stationery",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-24",
+        "invoiceDate": "2026-12-13",
+        "dueDate": "2027-01-12",
+        "currency": "EUR",
+        "netAmount": 149,
+        "taxAmount": 22.35,
+        "grossAmount": 171.35
+      },
+      "tags": [
+        "degraded"
+      ]
+    },
+    {
+      "file": "invoice-25.pdf",
+      "fields": {
+        "supplierName": "Example Supplies",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-25",
+        "invoiceDate": "2026-12-14",
+        "dueDate": "2027-01-13",
+        "currency": "ILS",
+        "netAmount": 152,
+        "taxAmount": 22.8,
+        "grossAmount": 174.8
+      },
+      "tags": []
+    },
+    {
+      "file": "invoice-26.png",
+      "fields": {
+        "supplierName": "Synthetic Cedar Office",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-26",
+        "invoiceDate": "2026-12-15",
+        "dueDate": "2027-01-14",
+        "currency": "USD",
+        "netAmount": 155,
+        "taxAmount": 23.25,
+        "grossAmount": 177.25
+      },
+      "tags": [
+        "arithmetic"
+      ]
+    },
+    {
+      "file": "invoice-27.jpg",
+      "fields": {
+        "supplierName": "Fictional Harbor Stationery",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-27",
+        "invoiceDate": "2026-12-16",
+        "dueDate": "2027-01-15",
+        "currency": "EUR",
+        "netAmount": 158,
+        "taxAmount": 23.7,
+        "grossAmount": null
+      },
+      "tags": [
+        "missing"
+      ]
+    },
+    {
+      "file": "invoice-28.pdf",
+      "fields": {
+        "supplierName": "Example Supplies",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-28",
+        "invoiceDate": "2026-12-17",
+        "dueDate": "2027-01-16",
+        "currency": "ILS",
+        "netAmount": 161,
+        "taxAmount": 24.15,
+        "grossAmount": 185.15
+      },
+      "tags": []
+    },
+    {
+      "file": "invoice-29.png",
+      "fields": {
+        "supplierName": "Synthetic Cedar Office",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-05",
+        "invoiceDate": "2026-11-24",
+        "dueDate": "2027-02-01",
+        "currency": "USD",
+        "netAmount": 92,
+        "taxAmount": 13.8,
+        "grossAmount": 105.8
+      },
+      "tags": [
+        "business_duplicate"
+      ]
+    },
+    {
+      "file": "invoice-30.jpg",
+      "fields": {
+        "supplierName": "Fictional Harbor Stationery",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-30",
+        "invoiceDate": "2026-11-26",
+        "dueDate": "2027-01-18",
+        "currency": "ILS",
+        "netAmount": 98,
+        "taxAmount": 14.7,
+        "grossAmount": 112.7
+      },
+      "tags": [
+        "likely_distinct"
+      ]
+    },
+    {
+      "file": "invoice-31-copy.pdf",
+      "fields": {
+        "supplierName": "Example Supplies",
+        "supplierTaxId": null,
+        "invoiceNumber": "DEMO-01",
+        "invoiceDate": "2026-11-20",
+        "dueDate": null,
+        "currency": "ILS",
+        "netAmount": 100,
+        "taxAmount": 18,
+        "grossAmount": 118
+      },
+      "tags": [
+        "byte_duplicate"
+      ],
+      "duplicateOf": "invoice-01.pdf"
+    }
+  ],
+  "expectedPairs": [
+    {
+      "left": "invoice-05.png",
+      "right": "invoice-29.png",
+      "kind": "SupplierAndNumber",
+      "sameInvoice": true
+    },
+    {
+      "left": "invoice-07.pdf",
+      "right": "invoice-30.jpg",
+      "kind": "Likely",
+      "sameInvoice": false
+    }
+  ]
+}

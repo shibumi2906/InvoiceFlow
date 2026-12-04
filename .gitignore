@@ -1,0 +1,14 @@
+/.local/
+/.env
+/.env.*
+!/.env.example
+**/bin/
+**/obj/
+**/node_modules/
+/frontend/dist/
+/frontend/test-results/
+**/TestResults/
+**/App_Data/
+.vs/
+*.user
+*.suo

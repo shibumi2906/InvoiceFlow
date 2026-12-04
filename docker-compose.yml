@@ -1,0 +1,73 @@
+x-invoiceflow-env: &invoiceflow-env
+  ASPNETCORE_ENVIRONMENT: Development
+  Postgres__Host: db
+  Postgres__Database: invoiceflow
+  Postgres__Username: invoiceflow
+  Postgres__Password: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+
+services:
+  db:
+    image: postgres:17.12-bookworm
+    environment:
+      POSTGRES_DB: invoiceflow
+      POSTGRES_USER: invoiceflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${INVOICEFLOW_DB_PORT:-5432}:5432"
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "invoiceflow", "-d", "invoiceflow"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  migrate:
+    image: invoiceflow-local
+    build: .
+    command: ["--migrate"]
+    environment:
+      <<: *invoiceflow-env
+      Demo__Enabled: "true"
+      Demo__Password: ${DEMO_PASSWORD:?Set DEMO_PASSWORD in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    image: invoiceflow-local
+    build: .
+    environment:
+      <<: *invoiceflow-env
+      ASPNETCORE_HTTP_PORTS: "8080"
+      DataProtection__KeyDirectory: /app/data/keys
+      Documents__Root: /app/data/documents
+      Extraction__Provider: ${INVOICEFLOW_EXTRACTION_PROVIDER:-Fake}
+      Extraction__OpenAI__ApiKey: ${OPENAI_API_KEY:-}
+      Extraction__OpenAI__Model: ${INVOICEFLOW_OPENAI_MODEL:-gpt-5.4-mini-2026-03-17}
+    ports:
+      - "127.0.0.1:${INVOICEFLOW_HTTP_PORT:-8080}:8080"
+    volumes:
+      - keys:/app/data/keys
+      - documents:/app/data/documents
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - |
+          exec 3<>/dev/tcp/127.0.0.1/8080
+          printf 'GET /health HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3
+          read -r status <&3
+          [[ "$$status" = "HTTP/1.1 200 "* ]]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  database:
+  keys:
+  documents:

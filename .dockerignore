@@ -1,0 +1,14 @@
+.git
+.local
+.env
+.env.*
+**/bin
+**/obj
+**/node_modules
+**/dist
+frontend/test-results
+frontend/scripts
+samples
+docs/invoiceflow-demo.mp4
+**/TestResults
+**/App_Data

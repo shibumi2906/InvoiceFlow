@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InvoiceFlow extraction v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "supplierName",
+    "supplierTaxId",
+    "invoiceNumber",
+    "invoiceDate",
+    "dueDate",
+    "currency",
+    "netAmount",
+    "taxAmount",
+    "grossAmount",
+    "lines",
+    "uncertainFields"
+  ],
+  "properties": {
+    "supplierName": { "type": ["string", "null"] },
+    "supplierTaxId": { "type": ["string", "null"] },
+    "invoiceNumber": { "type": ["string", "null"] },
+    "invoiceDate": { "type": ["string", "null"], "description": "Invoice date, YYYY-MM-DD when known." },
+    "dueDate": { "type": ["string", "null"], "description": "Due date, YYYY-MM-DD when known." },
+    "currency": { "type": ["string", "null"], "description": "Printed currency as a three-letter code when known." },
+    "netAmount": { "type": ["number", "null"] },
+    "taxAmount": { "type": ["number", "null"] },
+    "grossAmount": { "type": ["number", "null"] },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["description", "quantity", "unitPrice", "discountAmount", "netAmount", "taxAmount"],
+        "properties": {
+          "description": { "type": ["string", "null"] },
+          "quantity": { "type": ["number", "null"] },
+          "unitPrice": { "type": ["number", "null"] },
+          "discountAmount": { "type": ["number", "null"] },
+          "netAmount": { "type": ["number", "null"] },
+          "taxAmount": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "uncertainFields": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "JSON Pointers to uncertain invoice fields, including fields within lines."
+    }
+  }
+}

@@ -1,0 +1,67 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17.12-bookworm
+        env:
+          POSTGRES_USER: invoiceflow
+          POSTGRES_PASSWORD: invoiceflow-ci
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U invoiceflow -d postgres"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 15
+    env:
+      INVOICEFLOW_TEST_CONNECTION_STRING: Host=127.0.0.1;Database=postgres;Username=invoiceflow;Password=invoiceflow-ci
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: dotnet tool restore
+      - run: dotnet restore backend/InvoiceFlow.sln --locked-mode
+      - run: dotnet build backend/InvoiceFlow.sln -c Release --no-restore
+      - run: dotnet test backend/InvoiceFlow.sln -c Release --no-build
+      - run: npm --prefix frontend ci
+      - run: npm --prefix frontend run build
+      - run: npm --prefix frontend run test
+      - run: npm --prefix frontend exec -- playwright install --with-deps chromium
+      - name: Configure disposable Compose stack
+        shell: bash
+        run: |
+          db_password=$(openssl rand -hex 24)
+          demo_password="Demo1!$(openssl rand -hex 24)"
+          echo "::add-mask::$db_password"
+          echo "::add-mask::$demo_password"
+          {
+            echo "COMPOSE_PROJECT_NAME=invoiceflow-e2e"
+            echo "POSTGRES_PASSWORD=$db_password"
+            echo "DEMO_PASSWORD=$demo_password"
+            echo "INVOICEFLOW_DB_PORT=55432"
+            echo "INVOICEFLOW_EXTRACTION_PROVIDER=Fake"
+            echo "OPENAI_API_KEY="
+          } >> "$GITHUB_ENV"
+      - run: docker compose config --quiet
+      - run: docker compose up --build -d --wait
+      - run: npm --prefix frontend run test:e2e
+      - name: Stop disposable Compose stack
+        if: always() && env.COMPOSE_PROJECT_NAME == 'invoiceflow-e2e'
+        run: docker compose down --volumes
