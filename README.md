@@ -4,7 +4,7 @@ InvoiceFlow is a portfolio project for processing supplier invoices. The React w
 
 InvoiceFlow brings the original document, proposed fields and approval history into the same workspace. An operator confirms the extracted values, deterministic rules check totals and duplicates, and a second user decides whether to approve the invoice.
 
-- [Short demo video](docs/invoiceflow-demo.mp4)
+- [Short demo video with English narration](docs/invoiceflow-demo.mp4)
 - [Architecture and data model](docs/architecture.md)
 - [Synthetic evaluation and results](docs/evaluation.md)
 - [AI-assisted development notes](docs/ai-development.md)
