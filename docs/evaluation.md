@@ -6,7 +6,7 @@ Field references describe what is printed, including intentionally wrong totals 
 
 ## Reproduce the automated run
 
-Prepare an empty Development database and start Compose using the [README](../README.md#run-locally). Use a separate Compose project and fresh volumes for each run. Set `DEMO_PASSWORD` in the shell to its Compose value, install frontend dependencies with `npm ci`, then run this from the project root.
+Prepare an empty Development database and start Compose using the [README](../README.md#quick-start). Use a separate Compose project and fresh volumes for each run. Set `DEMO_PASSWORD` in the shell to its Compose value, install frontend dependencies with `npm ci`, then run this from the project root.
 
 ```powershell
 $env:INVOICEFLOW_EVAL_URL = 'http://127.0.0.1:8080'

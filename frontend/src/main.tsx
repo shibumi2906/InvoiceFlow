@@ -10,6 +10,24 @@ import { Review } from "./review";
 import { Alert } from "./ui";
 import "./styles.css";
 
+function NavIcon({ kind }: { kind: "overview" | "invoices" | "approvals" | "suppliers" | "users" | "audit" }) {
+  const props = { width: 16, height: 16, viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  switch (kind) {
+    case "overview":
+      return <svg {...props}><rect x="2" y="2" width="5" height="5" rx="1.1" /><rect x="9" y="2" width="5" height="5" rx="1.1" /><rect x="2" y="9" width="5" height="5" rx="1.1" /><rect x="9" y="9" width="5" height="5" rx="1.1" /></svg>;
+    case "invoices":
+      return <svg {...props}><path d="M4 2.2h5.5L13 5.7v8.1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3.2a1 1 0 0 1 1-1Z" /><path d="M9.5 2.2v3.5H13" /><path d="M5.5 8.5h5M5.5 11.2h3.5" /></svg>;
+    case "approvals":
+      return <svg {...props}><circle cx="8" cy="8" r="6" /><path d="m5.5 8.1 1.7 1.7 3.4-3.6" /></svg>;
+    case "suppliers":
+      return <svg {...props}><path d="M2.5 13.5V4.5l4.5-2v11M7 6.5l6.5 2v5H2.5" /><path d="M4.8 6h.4M4.8 8.5h.4M10 9.5h1M10 11.5h1" /></svg>;
+    case "users":
+      return <svg {...props}><circle cx="6.2" cy="5.5" r="2.3" /><path d="M2.2 13.3c.5-2 2.1-3.1 4-3.1s3.5 1.1 4 3.1" /><path d="M11.3 4.8a2 2 0 0 1 0 3.4M12.2 10.4c1 .4 1.7 1.3 2 2.9" /></svg>;
+    case "audit":
+      return <svg {...props}><path d="M3 4.2h10M3 8h10M3 11.8h6.5" /><circle cx="12.5" cy="11.8" r="1.5" /></svg>;
+  }
+}
+
 function Brand() {
   return <span className="brand"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>InvoiceFlow</span>;
 }
@@ -73,17 +91,29 @@ function App() {
   }
 
   if (!profile || loading) return <main className="login-shell">
-    <section className="login-panel" aria-labelledby="login-heading">
-      <Brand />
-      <h1 id="login-heading">Sign in</h1>
-      {sessionNotice && <p className="notice" role="status">{sessionNotice}</p>}
-      <Alert error={error} />
-      {loading ? <p role="status">Checking your session…</p> : <form className="login-form" onSubmit={logIn}>
-        <label>Email<input name="email" type="email" autoComplete="username" required /></label>
-        <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>
-        <button type="submit" disabled={working}>{working ? "Signing in…" : "Sign in"}</button>
-      </form>}
-    </section>
+    <div className="login-layout">
+      <section className="login-showcase" aria-label="Product overview">
+        <Brand />
+        <div className="showcase-copy">
+          <h2>Review supplier invoices with the original in view.</h2>
+          <p>Verify extracted details, catch duplicates before approval, and send verified invoices to a second reviewer.</p>
+        </div>
+      </section>
+      <section className="login-panel" aria-labelledby="login-heading">
+        <div className="login-mobile-brand"><Brand /></div>
+        <div className="login-header">
+          <h1 id="login-heading">Sign in</h1>
+          <p className="muted">Access your organization workspace</p>
+        </div>
+        {sessionNotice && <p className="notice" role="status">{sessionNotice}</p>}
+        <Alert error={error} />
+        {loading ? <p role="status">Checking your session…</p> : <form className="login-form" onSubmit={logIn}>
+          <label>Email<input name="email" type="email" autoComplete="username" placeholder="name@company.com" required /></label>
+          <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>
+          <button type="submit" disabled={working}>{working ? "Signing in…" : "Sign in"}</button>
+        </form>}
+      </section>
+    </div>
   </main>;
 
   return <Workspace profile={profile} route={location} onLogOut={logOut} working={working} error={error} />;
@@ -134,9 +164,9 @@ function Workspace({ profile, route, onLogOut, working, error }: {
       page = id ? <Review key={id} id={id} profile={profile} /> : <Unavailable />;
   }
 
-  function nav(label: string, href: string, icon: string) {
+  function nav(label: string, href: string, icon: "overview" | "invoices" | "approvals" | "suppliers" | "users" | "audit") {
     return <a aria-current={activePage === label ? "page" : undefined} href={href}>
-      <span className="nav-icon" aria-hidden="true">{icon}</span>{label}
+      <span className="nav-icon" aria-hidden="true"><NavIcon kind={icon} /></span>{label}
     </a>;
   }
 
@@ -148,13 +178,13 @@ function Workspace({ profile, route, onLogOut, working, error }: {
     <aside className="sidebar">
       <a className="sidebar-brand" href="#/" aria-label="InvoiceFlow home"><Brand /></a>
       <nav aria-label="Main navigation">
-        {nav("Overview", "#/", "▦")}
-        {nav("Invoices", "#/invoices", "▤")}
-        {approver && nav("Approvals", "#/approvals", "✓")}
-        {nav("Suppliers", "#/suppliers", "◇")}
+        {nav("Overview", "#/", "overview")}
+        {nav("Invoices", "#/invoices", "invoices")}
+        {approver && nav("Approvals", "#/approvals", "approvals")}
+        {nav("Suppliers", "#/suppliers", "suppliers")}
         {admin && <div className="nav-section"><p>Administration</p>
-          {nav("Users", "#/users", "○")}
-          {nav("Audit log", "#/audit", "≡")}
+          {nav("Users", "#/users", "users")}
+          {nav("Audit log", "#/audit", "audit")}
         </div>}
       </nav>
     </aside>

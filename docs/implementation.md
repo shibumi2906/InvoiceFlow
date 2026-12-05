@@ -209,7 +209,7 @@ Playwright запускает Chromium против собранного при�
 
 ## Проверка этапа 6
 
-Локальная проверка от 4 декабря 2026 года. [Демонстрация](../README.md#five-minute-demo), [архитектура](architecture.md), [история работы с агентами](ai-development.md), [оценка извлечения](evaluation.md).
+Локальная проверка от 4 декабря 2026 года. [Демонстрация](../README.md#five-minute-walkthrough), [архитектура](architecture.md), [история работы с агентами](ai-development.md), [оценка извлечения](evaluation.md).
 
 | Критерий | Результат |
 |---|---|
@@ -221,3 +221,5 @@ Playwright запускает Chromium против собранного при�
 | Сборка и тесты | `dotnet tool restore`, `dotnet restore backend/InvoiceFlow.sln --locked-mode`, `dotnet build backend/InvoiceFlow.sln -c Release --no-restore`, `dotnet test backend/InvoiceFlow.sln -c Release --no-build`. Прошли 4 модульных и 26 интеграционных тестов. `npm.cmd --prefix frontend ci`, `npm.cmd --prefix frontend run build`, `npm.cmd --prefix frontend run test` прошли, 4 теста Vitest и 0 находок npm audit. `npm.cmd --prefix frontend run test:e2e` подтвердил все 3 сценария Chromium. |
 | Реальный провайдер и пилот | Живой вызов OpenAI не выполнялся, ключ не был настроен. Fake-прогон подтвердил работу демонстратора и измерительного контура. Время проверки человеком, сравнение с ручным вводом и стоимость на реальном провайдере пока не измерены. |
 | Публичная публикация и GitHub Actions | Индекс Git проверен на служебные папки, локальные секреты и сигнатуры токенов. Коммит `53baa43` опубликован в `main` публичного репозитория. В GitHub Actions прошли сборка и тесты .NET и frontend, чистый запуск Compose и три сценария Playwright. [InvoiceFlow на GitHub](https://github.com/shibumi2906/InvoiceFlow). [Успешный запуск CI](https://github.com/shibumi2906/InvoiceFlow/actions/runs/47407496548). |
+
+5 декабря 2026 года обновлены README и экран входа. `node frontend/scripts/capture-screenshots.mjs` прошёл на отдельном Development Compose-стеке с Fake-провайдером и создал скриншот из `invoice-01.pdf`. Проверены компоновка входа в Chromium на ширине 1280 и 390 пикселей, 43 локальные ссылки, сборки .NET и frontend, 4 модульных и 26 интеграционных тестов .NET, 4 теста Vitest и 3 сценария Playwright. Интеграционные тесты использовали отдельный экземпляр PostgreSQL. [Скриншот проверки счёта](assets/invoice-review.png).
